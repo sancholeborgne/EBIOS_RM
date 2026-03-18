@@ -1,0 +1,228 @@
+{% from "macros/record_actions.html" import edit_icon_button, delete_icon_button
+%} {% set stakeholder_form = entity_forms["stakeholder"] %} {% set source_form =
+entity_forms["threat_source"] %} {% set objective_form =
+entity_forms["risk_source_objective"] %}
+
+<section class="panel stage-card stage-card-sky" data-reveal>
+    <div class="section-head">
+        <div>
+            <h2>Cartographie de l'ecosysteme</h2>
+            <p class="panel-intro">
+                Lecture synthetique du perimetre, de ses dependances et des
+                sources de risque retenues.
+            </p>
+        </div>
+    </div>
+    {% include "partials/ecosystem_map.html" %}
+</section>
+
+<section
+    id="{{ stakeholder_form.anchor }}"
+    class="panel stage-card stage-card-coral"
+    data-reveal
+>
+    <div class="stage-card-head">
+        <div class="stage-title-block">
+            <span class="stage-index">01</span>
+            <div>
+                <h2>{{ stakeholder_form.card_title }}</h2>
+                <p class="panel-intro">{{ stakeholder_form.card_summary }}</p>
+            </div>
+        </div>
+        <button
+            class="button button-primary"
+            type="button"
+            data-modal-open="modal-new-stakeholder"
+        >
+            {{ stakeholder_form.cta_label }}
+        </button>
+    </div>
+    <div class="stage-guide-grid">
+        {% for card in stakeholder_form.guide_cards %}
+        <article class="mini-guide-card">
+            <span>{{ card.eyebrow }}</span>
+            <p>{{ card.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if bundle.stakeholders %}
+    <div class="record-grid">
+        {% for item in bundle.stakeholders %}
+        <article class="record-card">
+            <div class="record-head">
+                <h3>{{ item.name }}</h3>
+                <div class="record-actions">
+                    {{ edit_icon_button(url_for('main.workshop',
+                    study_id=study.id, workshop_number=2,
+                    edit_entity='stakeholder', record_id=item.id), "Modifier la
+                    partie prenante") }} {{
+                    delete_icon_button(url_for('main.item_delete',
+                    study_id=study.id, workshop_number=2, entity='stakeholder',
+                    record_id=item.id), "Supprimer la partie prenante", "cette
+                    partie prenante") }}
+                </div>
+            </div>
+            <div class="record-content">
+                <p>
+                    <strong>Categorie :</strong> {{ item.category or "Non
+                    renseignee" }}
+                </p>
+                <p>
+                    <strong>Dependance :</strong> {{ item.dependency_level or
+                    "Non evaluee" }}
+                </p>
+                <p>{{ item.description or "Sans commentaire." }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-list">Aucune partie prenante pour le moment.</div>
+    {% endif %}
+</section>
+
+<section
+    id="{{ source_form.anchor }}"
+    class="panel stage-card stage-card-mint"
+    data-reveal
+>
+    <div class="stage-card-head">
+        <div class="stage-title-block">
+            <span class="stage-index">02</span>
+            <div>
+                <h2>{{ source_form.card_title }}</h2>
+                <p class="panel-intro">{{ source_form.card_summary }}</p>
+            </div>
+        </div>
+        <button
+            class="button button-primary"
+            type="button"
+            data-modal-open="modal-new-threat_source"
+        >
+            {{ source_form.cta_label }}
+        </button>
+    </div>
+    <div class="stage-guide-grid">
+        {% for card in source_form.guide_cards %}
+        <article class="mini-guide-card">
+            <span>{{ card.eyebrow }}</span>
+            <p>{{ card.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if bundle.threat_sources %}
+    <div class="record-grid">
+        {% for item in bundle.threat_sources %}
+        <article class="record-card">
+            <div class="record-head">
+                <h3>{{ item.name }}</h3>
+                <div class="record-actions">
+                    {{ edit_icon_button(url_for('main.workshop',
+                    study_id=study.id, workshop_number=2,
+                    edit_entity='threat_source', record_id=item.id), "Modifier
+                    la source de risque") }} {{
+                    delete_icon_button(url_for('main.item_delete',
+                    study_id=study.id, workshop_number=2,
+                    entity='threat_source', record_id=item.id), "Supprimer la
+                    source de risque", "cette source de risque") }}
+                </div>
+            </div>
+            <div class="record-content">
+                <p>
+                    <strong>Categorie :</strong> {{ item.category or "Non
+                    renseignee" }}
+                </p>
+                <p>
+                    <strong>Motivation :</strong> {{ item.motivation or "Non
+                    renseignee" }}
+                </p>
+                <p>
+                    <strong>Capacites :</strong> {{ item.resources or "Non
+                    renseignees" }}
+                </p>
+                <p>{{ item.description or "Sans commentaire." }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-list">Aucune source de risque pour le moment.</div>
+    {% endif %}
+</section>
+
+<section
+    id="{{ objective_form.anchor }}"
+    class="panel stage-card stage-card-sun"
+    data-reveal
+>
+    <div class="stage-card-head">
+        <div class="stage-title-block">
+            <span class="stage-index">03</span>
+            <div>
+                <h2>{{ objective_form.card_title }}</h2>
+                <p class="panel-intro">{{ objective_form.card_summary }}</p>
+            </div>
+        </div>
+        <button
+            class="button button-primary"
+            type="button"
+            data-modal-open="modal-new-risk_source_objective"
+        >
+            {{ objective_form.cta_label }}
+        </button>
+    </div>
+    <div class="stage-guide-grid">
+        {% for card in objective_form.guide_cards %}
+        <article class="mini-guide-card">
+            <span>{{ card.eyebrow }}</span>
+            <p>{{ card.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% if not bundle.threat_sources %}
+    <div class="soft-note">
+        Ajoute au moins une source de risque pour construire des couples SR/OV
+        credibles.
+    </div>
+    {% endif %} {% if bundle.risk_source_objectives %}
+    <div class="record-grid">
+        {% for item in bundle.risk_source_objectives %}
+        <article class="record-card">
+            <div class="record-head">
+                <h3>{{ item.threat_source_name or "Source non rattachee" }}</h3>
+                <div class="record-actions">
+                    {{ edit_icon_button(url_for('main.workshop',
+                    study_id=study.id, workshop_number=2,
+                    edit_entity='risk_source_objective', record_id=item.id),
+                    "Modifier le couple SR/OV") }} {{
+                    delete_icon_button(url_for('main.item_delete',
+                    study_id=study.id, workshop_number=2,
+                    entity='risk_source_objective', record_id=item.id),
+                    "Supprimer le couple SR/OV", "ce couple SR/OV") }}
+                </div>
+            </div>
+            <div class="record-content">
+                <p>
+                    <strong>Cible :</strong> {{ item.target_name or "Non
+                    precisee" }}{% if item.target_type %} ({{ item.target_type
+                    }}){% endif %}
+                </p>
+                <p>
+                    <strong>Objectif vise :</strong> {{ item.objective or "Non
+                    renseigne" }}
+                </p>
+                <p>
+                    <strong>Rationale :</strong> {{ item.rationale or "Non
+                    renseignee" }}
+                </p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-list">Aucun couple SR/OV pour le moment.</div>
+    {% endif %}
+</section>

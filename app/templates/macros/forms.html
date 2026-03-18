@@ -1,0 +1,19 @@
+{% macro render_fields(fields) -%}
+  {% for field in fields %}
+    <label class="field {% if field.type == 'textarea' %}field-full{% endif %}">
+      <span>{{ field.label }}</span>
+      {% if field.type == "textarea" %}
+        <textarea name="{{ field.name }}" {% if field.required %}required{% endif %} placeholder="{{ field.placeholder or '' }}">{{ field.value }}</textarea>
+      {% elif field.type == "select" %}
+        <select name="{{ field.name }}" {% if field.required %}required{% endif %}>
+          <option value="">Selectionner</option>
+          {% for option in field.options %}
+            <option value="{{ option.value }}" {% if option.value|string == field.value|string %}selected{% endif %}>{{ option.label }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="{{ field.type }}" name="{{ field.name }}" value="{{ field.value }}" {% if field.required %}required{% endif %} placeholder="{{ field.placeholder or '' }}">
+      {% endif %}
+    </label>
+  {% endfor %}
+{%- endmacro %}

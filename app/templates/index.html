@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Projets | EBIOS RM Companion{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Des etudes EBIOS RM lisibles, iteratives et imprimables.</h1>
+      <p>
+        L'application structure les ateliers pour aider a poser les bonnes questions,
+        relier les objets metier et preparer un rapport final sans faire d'EBIOS un tableur geant.
+      </p>
+      <div class="action-row">
+        <a class="button button-primary" href="{{ url_for('main.study_create') }}">Creer une etude</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <strong>{{ studies|length }}</strong>
+        <span>projet{{ "s" if studies|length > 1 else "" }} actif{{ "s" if studies|length > 1 else "" }}</span>
+      </div>
+      <div class="stat-card">
+        <strong>5</strong>
+        <span>ateliers guides dans un meme parcours</span>
+      </div>
+      <div class="stat-card">
+        <strong>HTML</strong>
+        <span>rapport imprimable pour partager le resultat</span>
+      </div>
+    </div>
+  </section>
+
+  {% if studies %}
+    <section class="study-list">
+      {% for study in studies %}
+        <article class="study-card">
+          <header>
+            <div>
+              <h2>{{ study.name }}</h2>
+              <p class="muted">{{ study.organization }}{% if study.sector %} · {{ study.sector }}{% endif %}</p>
+            </div>
+            <div class="badge-row">
+              <span class="badge">{{ study.strategic_count }} scenario{{ "s" if study.strategic_count > 1 else "" }} strategique{{ "s" if study.strategic_count > 1 else "" }}</span>
+              <span class="badge">{{ study.treatment_count }} decision{{ "s" if study.treatment_count > 1 else "" }}</span>
+            </div>
+          </header>
+          {% if study.description %}
+            <p>{{ study.description }}</p>
+          {% endif %}
+          <div class="meta-tags">
+            <span class="tag">cree le {{ study.created_at[:10] }}</span>
+            <span class="tag">mis a jour le {{ study.updated_at[:10] }}</span>
+          </div>
+          <div class="action-row">
+            <a class="button button-secondary" href="{{ url_for('main.study_dashboard', study_id=study.id) }}">Ouvrir</a>
+            <a class="button button-ghost" href="{{ url_for('main.study_edit', study_id=study.id) }}">Modifier</a>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="panel">
+      <div class="page-heading">
+        <div>
+          <h1>Aucun projet pour le moment</h1>
+          <p>Cree une premiere etude pour poser le cadre, remplir les ateliers et produire une synthese imprimable.</p>
+        </div>
+        <a class="button button-primary" href="{{ url_for('main.study_create') }}">Creer le premier projet</a>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

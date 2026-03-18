@@ -1,0 +1,41 @@
+{% if bundle.treatment_plans %}
+  <div class="decision-grid">
+    {% for item in bundle.treatment_summary.decision_counts %}
+      <article class="decision-card">
+        <strong>{{ item.count }}</strong>
+        <span>{{ item.label }}</span>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h3>{{ bundle.treatment_summary.missing_due_date }}</h3>
+      <p>echeance{{ "s" if bundle.treatment_summary.missing_due_date > 1 else "" }} manquante{{ "s" if bundle.treatment_summary.missing_due_date > 1 else "" }}</p>
+    </div>
+    <div class="summary-card">
+      <h3>{{ bundle.treatment_summary.missing_owner }}</h3>
+      <p>responsable{{ "s" if bundle.treatment_summary.missing_owner > 1 else "" }} manquant{{ "s" if bundle.treatment_summary.missing_owner > 1 else "" }}</p>
+    </div>
+    <div class="summary-card">
+      <h3>{{ bundle.treatment_summary.missing_residual }}</h3>
+      <p>risque{{ "s" if bundle.treatment_summary.missing_residual > 1 else "" }} residuel{{ "s" if bundle.treatment_summary.missing_residual > 1 else "" }} a qualifier</p>
+    </div>
+  </div>
+
+  {% if bundle.treatment_summary.upcoming_actions %}
+    <div class="timeline-list">
+      {% for item in bundle.treatment_summary.upcoming_actions %}
+        <article class="timeline-card">
+          <strong>{{ item.due_date }}</strong>
+          <p>{{ item.operational_scenario_title or "Scenario operationnel a preciser" }}</p>
+          <span>{{ item.owner or "Responsable a preciser" }}</span>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% include "partials/residual_matrix.html" %}
+{% else %}
+  <div class="empty-list">Aucune decision de traitement pour le moment.</div>
+{% endif %}

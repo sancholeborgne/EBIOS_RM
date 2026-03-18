@@ -1,0 +1,26 @@
+<table>
+  <thead>
+    <tr>
+      <th>Scenario operationnel</th>
+      <th>Scenario strategique</th>
+      <th>Point d'entree</th>
+      <th>Bien support</th>
+      <th>Vraisemblance</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in bundle.operational_scenarios %}
+      <tr>
+        <td>{{ item.title }}</td>
+        <td>{{ item.strategic_scenario_title or "-" }}</td>
+        <td>{{ item.entry_point or "-" }}</td>
+        <td>{{ item.impacted_asset_name or "-" }}</td>
+        <td>{{ item.likelihood_level or "-" }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="5">Aucun scenario operationnel.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

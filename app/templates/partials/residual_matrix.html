@@ -1,0 +1,29 @@
+<div class="matrix-wrapper">
+    <div class="matrix">
+        <div class="matrix-axis"></div>
+        {% for impact in range(1, 6) %}
+        <div class="matrix-axis">Impact {{ impact }}</div>
+        {% endfor %} {% for likelihood in range(5, 0, -1) %}
+        <div class="matrix-axis">Residuel {{ likelihood }}</div>
+        {% for impact in range(1, 6) %} {% set cell = (bundle.residual_matrix |
+        selectattr("likelihood", "equalto", likelihood) | selectattr("impact",
+        "equalto", impact) | list | first) %} {% set weight = 1 if (impact *
+        likelihood) <= 4 else 3 if (impact * likelihood) <= 12 else 5 %}
+        <div class="matrix-cell" data-weight="{{ weight }}">
+            <strong>{{ cell.count }}</strong>
+            {% if cell["items"] %}
+            <ul>
+                {% for item in cell["items"][:2] %}
+                <li>
+                    {{ item.operational_scenario_title or item.decision or
+                    "Decision" }}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <span class="muted">Aucun residuel</span>
+            {% endif %}
+        </div>
+        {% endfor %} {% endfor %}
+    </div>
+</div>

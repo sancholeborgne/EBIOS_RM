@@ -1,0 +1,157 @@
+{% extends "base.html" %} {% block title %}{{ bundle.study.name }} | EBIOS RM
+Companion{% endblock %} {% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <h1>{{ bundle.study.name }}</h1>
+        <p>
+            {{ bundle.study.organization }}{% if bundle.study.sector %} · {{
+            bundle.study.sector }}{% endif %}
+        </p>
+        {% if bundle.study.description %}
+        <p>{{ bundle.study.description }}</p>
+        {% endif %}
+        <div class="workshop-links">
+            <a
+                class="button button-primary"
+                href="{{ url_for('main.workshop', study_id=bundle.study.id, workshop_number=1) }}"
+                >Ouvrir l'atelier 1</a
+            >
+            <a
+                class="button button-secondary"
+                href="{{ url_for('main.study_report', study_id=bundle.study.id) }}"
+                >Rapport imprimable</a
+            >
+            <a
+                class="button button-ghost"
+                href="{{ url_for('main.study_edit', study_id=bundle.study.id) }}"
+                >Modifier le contexte</a
+            >
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-card">
+            <strong>{{ bundle.business_values|length }}</strong>
+            <span>valeurs metier</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ bundle.strategic_scenarios|length }}</strong>
+            <span>scenarios strategiques</span>
+        </div>
+        <div class="stat-card">
+            <strong>{{ bundle.treatment_plans|length }}</strong>
+            <span>decisions de traitement</span>
+        </div>
+    </div>
+</section>
+
+<div class="dashboard-grid">
+    <div>
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Avancement de l'etude</h2>
+                    <p class="panel-intro">
+                        Chaque atelier reste editable et iteratif. Le
+                        pourcentage indique uniquement si les objets clefs
+                        existent deja.
+                    </p>
+                </div>
+            </div>
+            <div class="kpi-grid">
+                {% for workshop_number, details in completion.items() %}
+                <a
+                    class="kpi"
+                    href="{{ url_for('main.workshop', study_id=bundle.study.id, workshop_number=workshop_number) }}"
+                >
+                    <div class="record-head">
+                        <h3>{{ workshops[workshop_number].title }}</h3>
+                        <span class="tag">{{ details.progress }}%</span>
+                    </div>
+                    <p>{{ workshops[workshop_number].subtitle }}</p>
+                    {% for label, value in details.metrics %}
+                    <div class="metric-line">
+                        <span>{{ label }}</span>
+                        <strong>{{ value }}</strong>
+                    </div>
+                    {% endfor %}
+                    <div class="kpi-progress">
+                        <span style="width: {{ details.progress }}%"></span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Lecture des scenarios</h2>
+                    <p class="panel-intro">
+                        Vue compacte des chaines de risque les plus
+                        significatives, avec leur niveau de declinaison dans les
+                        ateliers 4 et 5.
+                    </p>
+                </div>
+            </div>
+            {% include "partials/scenario_overview.html" %}
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Matrice vraisemblance / impact</h2>
+                    <p class="panel-intro">
+                        Apercu des scenarios strategiques a partir de leur
+                        vraisemblance et de l'impact du risque associe.
+                    </p>
+                </div>
+            </div>
+            {% include "partials/risk_matrix.html" %}
+        </section>
+    </div>
+
+    <aside>
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Contexte</h2>
+                </div>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Perimetre</h3>
+                    <p>
+                        {{ bundle.study.scope or "A completer pour cadrer les
+                        ateliers." }}
+                    </p>
+                </div>
+                <div class="summary-card">
+                    <h3>Hypotheses</h3>
+                    <p>
+                        {{ bundle.study.assumptions or "A completer pour
+                        expliciter les limites de l'etude." }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Coherence et signaux faibles</h2>
+                </div>
+            </div>
+            {% include "partials/coherence_checks.html" %}
+        </section>
+
+        <section class="panel">
+            <div class="section-head">
+                <div>
+                    <h2>Pilotage du traitement</h2>
+                </div>
+            </div>
+            {% include "partials/treatment_summary.html" %}
+        </section>
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+<table>
+    <thead>
+        <tr>
+            <th>Parties prenantes</th>
+            <th>Categorie</th>
+            <th>Dependance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bundle.stakeholders %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.category or "-" }}</td>
+            <td>{{ item.dependency_level or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">Aucune partie prenante.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-box">
+    <h3>Cartographie de l'ecosysteme</h3>
+    {% include "partials/ecosystem_map.html" %}
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Sources de risque</th>
+            <th>Motivation</th>
+            <th>Capacites</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bundle.threat_sources %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.motivation or "-" }}</td>
+            <td>{{ item.resources or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">Aucune source de risque.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<table>
+    <thead>
+        <tr>
+            <th>Couples SR/OV</th>
+            <th>Cible</th>
+            <th>Objectif vise</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bundle.risk_source_objectives %}
+        <tr>
+            <td>{{ item.threat_source_name or "-" }}</td>
+            <td>{{ item.target_name or "-" }}</td>
+            <td>{{ item.objective or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">Aucun couple SR/OV.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

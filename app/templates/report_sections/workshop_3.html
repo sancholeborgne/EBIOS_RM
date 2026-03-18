@@ -1,0 +1,33 @@
+<table>
+    <thead>
+        <tr>
+            <th>Scenario strategique</th>
+            <th>Source de risque</th>
+            <th>Evenement redoute</th>
+            <th>Vraisemblance</th>
+            <th>Impact</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bundle.strategic_scenarios %}
+        <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.threat_source_name or "-" }}</td>
+            <td>{{ item.feared_event_name or "-" }}</td>
+            <td>{{ item.likelihood_level or "-" }}</td>
+            <td>{{ item.impact_level or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">Aucun scenario strategique.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-box">
+    <h3>Lecture des scenarios</h3>
+    {% include "partials/scenario_overview.html" %}
+</div>
+
+{% include "partials/risk_matrix.html" %}

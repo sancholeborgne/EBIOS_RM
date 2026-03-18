@@ -1,0 +1,15 @@
+{% if bundle.coherence_checks %}
+  <div class="alert-list">
+    {% for check in bundle.coherence_checks %}
+      <article class="alert-card alert-{{ check.level }}">
+        <div class="alert-copy">
+          <strong>{{ check.title }}</strong>
+          <p>{{ check.message }}</p>
+        </div>
+        <span class="tag">Atelier {{ check.workshop }}</span>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-list">Pas de signal faible majeur detecte avec les controles du MVP.</div>
+{% endif %}

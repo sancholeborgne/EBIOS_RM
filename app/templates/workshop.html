@@ -1,0 +1,136 @@
+{% extends "base.html" %} {% block title %}{{ workshop.title }} | {{ study.name
+}}{% endblock %} {% block content %}
+<section class="hero workshop-hero" data-reveal>
+    <div class="workshop-header">
+        <div>
+            <div class="badge-row">
+                <span class="badge">{{ workshop.title }}</span>
+                <span class="tag"
+                    >{{ completion[workshop_number].progress }}% de
+                    couverture</span
+                >
+            </div>
+            <h1>{{ workshop.subtitle }}</h1>
+            <p>{{ workshop.intent }}</p>
+            <div class="step-pill-nav">
+                {% for step in step_cards %}
+                <a class="step-pill" href="#{{ step.anchor }}"
+                    >0{{ step.index }} · {{ step.title }}</a
+                >
+                {% endfor %}
+            </div>
+        </div>
+        <div class="action-row">
+            <a
+                class="button button-secondary"
+                href="{{ url_for('main.study_dashboard', study_id=study.id) }}"
+                >Tableau de bord</a
+            >
+            <a
+                class="button button-ghost"
+                href="{{ url_for('main.study_report', study_id=study.id) }}"
+                >Rapport</a
+            >
+        </div>
+    </div>
+</section>
+
+<section class="panel workshop-stat-strip" data-reveal>
+    <div class="summary-grid workshop-summary-grid">
+        {% for label, value in completion[workshop_number].metrics %}
+        <div class="summary-card summary-card-large">
+            <h3>{{ value }}</h3>
+            <p>{{ label }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="workshop-layout">
+    <section class="panel workshop-intro-panel" data-reveal>
+        <div class="section-head">
+            <div>
+                <h2>Cap atelier</h2>
+                <p class="panel-intro">
+                    L'atelier se parcourt comme une seule page. Chaque carte
+                    correspond a une decision ou a une collecte precise, avec
+                    son propre guidage.
+                </p>
+            </div>
+        </div>
+        <div class="panel-grid workshop-intro-grid">
+            <article class="guide-card">
+                <h3>Ce que tu fais ici</h3>
+                <ul class="stack">
+                    {% for output in workshop.outputs %}
+                    <li>{{ output }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+            <article class="guide-card">
+                <h3>Points de vigilance</h3>
+                <ul class="stack">
+                    {% for item in workshop.watchpoints %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+            <article class="guide-card">
+                <h3>Questions fil rouge</h3>
+                <ul class="stack">
+                    {% for question in workshop.questions %}
+                    <li>{{ question }}</li>
+                    {% endfor %}
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel workshop-note-panel" data-reveal>
+        <div class="section-head">
+            <div>
+                <h2>Synthese de l'atelier</h2>
+                <p class="panel-intro">
+                    Capture les decisions, hypotheses et prochaines
+                    verifications utiles a la suite de l'etude.
+                </p>
+            </div>
+        </div>
+        <form method="post" class="form-grid">
+            <input type="hidden" name="action" value="save_note" />
+            <label class="field field-full">
+                <span>Synthese</span>
+                <textarea name="summary">
+{{ bundle.notes.get(workshop_number, {}).get("summary", "") }}</textarea
+                >
+            </label>
+            <label class="field field-full">
+                <span>Prochaines etapes</span>
+                <textarea name="next_steps">
+{{ bundle.notes.get(workshop_number, {}).get("next_steps", "") }}</textarea
+                >
+            </label>
+            <div class="field field-full">
+                <button class="button button-secondary" type="submit">
+                    Enregistrer la synthese
+                </button>
+            </div>
+        </form>
+    </section>
+
+    {% include "workshops/_workshop_" ~ workshop_number ~ ".html" %}
+</div>
+
+{% for entity, form in entity_forms.items() %} {% set modal_id = "modal-new-" ~
+entity %} {% set action = url_for('main.workshop', study_id=study.id,
+workshop_number=workshop_number) %} {% set hidden_action = entity %} {% set
+submit_label = "Enregistrer" %} {% set eyebrow = "Nouvel element" %} {% set
+open_on_load = active_modal == "new:" ~ entity %} {% include
+"partials/modal_form.html" %} {% endfor %} {% if edit_form %} {% set modal_id =
+"modal-edit-" ~ edit_entity ~ "-" ~ edit_record_id %} {% set action =
+url_for('main.item_edit', study_id=study.id, workshop_number=workshop_number,
+entity=edit_entity, record_id=edit_record_id) %} {% set hidden_action = none %}
+{% set submit_label = "Mettre a jour" %} {% set eyebrow = "Edition" %} {% set
+open_on_load = active_modal == "edit:" ~ edit_entity ~ ":" ~ edit_record_id %}
+{% set form = edit_form %} {% include "partials/modal_form.html" %} {% endif %}
+{% endblock %}

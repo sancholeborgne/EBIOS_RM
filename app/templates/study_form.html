@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% set is_edit = mode == "edit" %}
+{% block title %}{{ "Modifier" if is_edit else "Creer" }} un projet | EBIOS RM Companion{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <div class="page-heading">
+      <div>
+        <h1>{{ "Modifier le projet" if is_edit else "Creer un projet EBIOS RM" }}</h1>
+        <p>On fixe le contexte et le perimetre sans figer encore les ateliers dans le detail.</p>
+      </div>
+      <a class="button button-secondary" href="{{ url_for('main.index') }}">Retour</a>
+    </div>
+
+    <form method="post" class="form-grid">
+      <label class="field">
+        <span>Nom du projet</span>
+        <input name="name" required value="{{ study.get('name', '') }}">
+      </label>
+      <label class="field">
+        <span>Organisation</span>
+        <input name="organization" required value="{{ study.get('organization', '') }}">
+      </label>
+      <label class="field">
+        <span>Secteur</span>
+        <input name="sector" value="{{ study.get('sector', '') }}" placeholder="Sante, industrie, secteur public...">
+      </label>
+      <label class="field field-full">
+        <span>Description du projet</span>
+        <textarea name="description" placeholder="Mission, service, transformation ou actif critique vise par l'etude.">{{ study.get('description', '') }}</textarea>
+      </label>
+      <label class="field field-full">
+        <span>Perimetre de l'etude</span>
+        <textarea name="scope" placeholder="Frontieres metier et techniques, objets inclus, interfaces notables.">{{ study.get('scope', '') }}</textarea>
+      </label>
+      <label class="field field-full">
+        <span>Hypotheses et contraintes</span>
+        <textarea name="assumptions" placeholder="Contraintes de temps, hypotheses de confiance, restrictions de perimetre, points a confirmer.">{{ study.get('assumptions', '') }}</textarea>
+      </label>
+      <div class="field field-full">
+        <div class="action-row">
+          <button class="button button-primary" type="submit">{{ "Enregistrer" if is_edit else "Creer le projet" }}</button>
+          <a class="button button-ghost" href="{{ url_for('main.index') }}">Annuler</a>
+        </div>
+      </div>
+    </form>
+  </section>
+{% endblock %}

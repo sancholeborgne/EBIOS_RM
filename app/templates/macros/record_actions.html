@@ -1,0 +1,23 @@
+{% macro edit_icon_button(href, label) -%}
+  <a class="icon-button icon-button-edit" href="{{ href }}" aria-label="{{ label }}" title="{{ label }}">
+    <img
+      class="icon-button-media"
+      src="{{ url_for('static', filename='icons/edit.svg') }}"
+      alt=""
+      aria-hidden="true"
+    >
+  </a>
+{%- endmacro %}
+
+{% macro delete_icon_button(action, label, delete_label) -%}
+  <form method="post" action="{{ action }}" data-delete-label="{{ delete_label }}">
+    <button class="icon-button icon-button-delete" type="submit" aria-label="{{ label }}" title="{{ label }}">
+      <img
+        class="icon-button-media"
+        src="{{ url_for('static', filename='icons/trash.svg') }}"
+        alt=""
+        aria-hidden="true"
+      >
+    </button>
+  </form>
+{%- endmacro %}

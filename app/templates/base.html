@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{% block title %}EBIOS RM Companion{% endblock %}</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/main.css') }}"
+        />
+        <script
+            defer
+            src="{{ url_for('static', filename='js/app.js') }}"
+        ></script>
+    </head>
+    <body>
+        <div class="shell">
+            <header class="site-header">
+                <a class="brand" href="{{ url_for('main.index') }}">
+                    <span class="brand-mark">ER</span>
+                    <span class="brand-copy">
+                        <strong>EBIOS RM Companion</strong>
+                        <span
+                            >Outil auto-heberge pour piloter une etude claire et
+                            defendable</span
+                        >
+                    </span>
+                </a>
+                {% if header_context %}
+                <div class="header-context">
+                    <span class="header-context-eyebrow"
+                        >{{ header_context.eyebrow }}</span
+                    >
+                    <strong>{{ header_context.title }}</strong>
+                    <span>{{ header_context.subtitle }}</span>
+                </div>
+                {% endif %}
+                <nav class="top-links">
+                    {% if header_next %}
+                    <a
+                        class="button button-primary"
+                        href="{{ header_next.href }}"
+                        >{{ header_next.label }}</a
+                    >
+                    {% endif %}
+                    <a
+                        class="button button-secondary"
+                        href="{{ url_for('main.index') }}"
+                        >Projets</a
+                    >
+                    <a
+                        class="button button-primary"
+                        href="{{ url_for('main.study_create') }}"
+                        >Nouveau projet</a
+                    >
+                </nav>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %} {%
+            if messages %}
+            <section class="flash-list">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </section>
+            {% endif %} {% endwith %}
+
+            <main class="content-stack">{% block content %}{% endblock %}</main>
+
+            <div class="footer-note">
+                Base de travail EBIOS RM centree sur le guidage, la coherence et
+                le rapport final.
+            </div>
+        </div>
+    </body>
+</html>

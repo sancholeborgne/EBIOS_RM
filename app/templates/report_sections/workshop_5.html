@@ -1,0 +1,36 @@
+<table>
+    <thead>
+        <tr>
+            <th>Decision</th>
+            <th>Scenario operationnel</th>
+            <th>Mesures</th>
+            <th>Responsable</th>
+            <th>Echeance</th>
+            <th>Risque residuel</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bundle.treatment_plans %}
+        <tr>
+            <td>{{ item.decision or "-" }}</td>
+            <td>{{ item.operational_scenario_title or "-" }}</td>
+            <td>{{ item.measures or "-" }}</td>
+            <td>{{ item.owner or "-" }}</td>
+            <td>{{ item.due_date or "-" }}</td>
+            <td>
+                {{ item.residual_likelihood or "-" }} / {{ item.residual_impact
+                or "-" }}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">Aucune decision de traitement.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="report-box">
+    <h3>Synthese des traitements</h3>
+    {% include "partials/treatment_summary.html" %}
+</div>

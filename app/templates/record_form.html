@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% from "macros/forms.html" import render_fields %} {%
+block title %}{{ form.title }} | {{ study.name }}{% endblock %} {% block content
+%}
+<section class="panel">
+    <div class="page-heading">
+        <div>
+            <h1>{{ form.title }}</h1>
+            <p>
+                Met a jour cet element sans quitter le projet. Les controles
+                restent limites au socle du MVP pour ne pas rigidifier la
+                methode.
+            </p>
+        </div>
+        <a
+            class="button button-secondary"
+            href="{{ url_for('main.workshop', study_id=study.id, workshop_number=workshop_number) }}"
+            >Retour a l'atelier</a
+        >
+    </div>
+
+    <form method="post" class="form-grid">
+        {{ render_fields(form.fields) }}
+
+        <div class="field field-full">
+            <div class="action-row">
+                <button class="button button-primary" type="submit">
+                    Enregistrer
+                </button>
+                <a
+                    class="button button-ghost"
+                    href="{{ url_for('main.workshop', study_id=study.id, workshop_number=workshop_number) }}"
+                    >Annuler</a
+                >
+            </div>
+        </div>
+    </form>
+</section>
+{% endblock %}

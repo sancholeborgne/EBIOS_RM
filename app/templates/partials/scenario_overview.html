@@ -1,0 +1,42 @@
+{% if bundle.scenario_overview %}
+  <div class="scenario-list">
+    {% for item in bundle.scenario_overview %}
+      <article class="scenario-card">
+        <div class="record-head">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p class="muted">{{ item.risk_score }} points de risque · bande {{ item.risk_band }}</p>
+          </div>
+          <div class="badge-row">
+            <span class="badge">{{ item.likelihood_level or "vraisemblance ?" }}</span>
+            <span class="tag">{{ item.impact_level or "impact ?" }}</span>
+          </div>
+        </div>
+        <div class="scenario-track">
+          <div class="scenario-node">
+            <span class="scenario-node-label">Source</span>
+            <strong>{{ item.threat_source_name or "A preciser" }}</strong>
+          </div>
+          <div class="scenario-arrow">→</div>
+          <div class="scenario-node">
+            <span class="scenario-node-label">Evenement redoute</span>
+            <strong>{{ item.feared_event_name or "A preciser" }}</strong>
+          </div>
+          <div class="scenario-arrow">→</div>
+          <div class="scenario-node">
+            <span class="scenario-node-label">Atelier 4</span>
+            <strong>{{ item.operational_count }} scenario{{ "s" if item.operational_count > 1 else "" }}</strong>
+          </div>
+          <div class="scenario-arrow">→</div>
+          <div class="scenario-node">
+            <span class="scenario-node-label">Atelier 5</span>
+            <strong>{{ item.treatment_count }} decision{{ "s" if item.treatment_count > 1 else "" }}</strong>
+          </div>
+        </div>
+        <p class="scenario-justification">{{ item.justification or item.narrative or "Justification encore a completer pour consolider la vraisemblance." }}</p>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-list">Aucun scenario strategique pour le moment.</div>
+{% endif %}

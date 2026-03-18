@@ -1,0 +1,92 @@
+{% extends "base.html" %} {% block title %}Rapport | {{ bundle.study.name }}{%
+endblock %} {% block content %}
+<section class="print-banner">
+    <p>
+        Version HTML imprimable. Utilise l'impression du navigateur pour
+        exporter en PDF.
+    </p>
+</section>
+
+<section class="report-section">
+    <div class="report-header">
+        <div>
+            <h1>{{ bundle.study.name }}</h1>
+            <p>
+                {{ bundle.study.organization }}{% if bundle.study.sector %} · {{
+                bundle.study.sector }}{% endif %}
+            </p>
+        </div>
+        <div class="badge-row">
+            <span class="badge"
+                >cree le {{ bundle.study.created_at[:10] }}</span
+            >
+            <span class="badge"
+                >mis a jour le {{ bundle.study.updated_at[:10] }}</span
+            >
+        </div>
+    </div>
+    <div class="report-grid">
+        <div class="report-box">
+            <h3>Perimetre</h3>
+            <p>{{ bundle.study.scope or "Non renseigne" }}</p>
+        </div>
+        <div class="report-box">
+            <h3>Hypotheses</h3>
+            <p>{{ bundle.study.assumptions or "Non renseigne" }}</p>
+        </div>
+        <div class="report-box">
+            <h3>Description</h3>
+            <p>{{ bundle.study.description or "Non renseignee" }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="report-section">
+    <div class="section-head">
+        <div>
+            <h2>Coherence et signaux faibles</h2>
+            <p class="panel-intro">
+                Points a verifier ou a expliciter avant de considerer l'etude
+                comme suffisamment defendable.
+            </p>
+        </div>
+    </div>
+    {% include "partials/coherence_checks.html" %}
+</section>
+
+{% for workshop_number, workshop in workshops.items() %}
+<section class="report-section">
+    <div class="section-head">
+        <div>
+            <h2>{{ workshop.title }} · {{ workshop.subtitle }}</h2>
+            <p class="panel-intro">{{ workshop.intent }}</p>
+        </div>
+        <span class="tag">{{ completion[workshop_number].progress }}%</span>
+    </div>
+
+    {% set note = bundle.notes.get(workshop_number) %}
+    <div class="report-grid">
+        <div class="report-box">
+            <h3>Synthese</h3>
+            <p>
+                {{ note.summary if note else "Aucune synthese pour le moment."
+                }}
+            </p>
+        </div>
+        <div class="report-box">
+            <h3>Suite proposee</h3>
+            <p>
+                {{ note.next_steps if note else "Aucune prochaine etape
+                renseignee." }}
+            </p>
+        </div>
+    </div>
+
+    {% if workshop_number == 1 %} {% include "report_sections/workshop_1.html"
+    %} {% elif workshop_number == 2 %} {% include
+    "report_sections/workshop_2.html" %} {% elif workshop_number == 3 %} {%
+    include "report_sections/workshop_3.html" %} {% elif workshop_number == 4 %}
+    {% include "report_sections/workshop_4.html" %} {% elif workshop_number == 5
+    %} {% include "report_sections/workshop_5.html" %} {% endif %}
+</section>
+{% endfor %} {% endblock %}

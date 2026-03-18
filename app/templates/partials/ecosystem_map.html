@@ -1,0 +1,54 @@
+<div class="ecosystem-board">
+  <div class="ecosystem-column">
+    <div class="eco-column-head">
+      <span class="tag">Dependances</span>
+      <strong>{{ bundle.ecosystem_map.stakeholders|length }} acteur{{ "s" if bundle.ecosystem_map.stakeholders|length > 1 else "" }}</strong>
+    </div>
+    {% if bundle.ecosystem_map.stakeholders %}
+      {% for item in bundle.ecosystem_map.stakeholders %}
+        <article class="eco-card eco-card-stakeholder">
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.meta }}</span>
+          <p>{{ item.detail }}</p>
+        </article>
+      {% endfor %}
+      {% if bundle.ecosystem_map.remaining_stakeholders %}
+        <div class="eco-more">+ {{ bundle.ecosystem_map.remaining_stakeholders }} autre{{ "s" if bundle.ecosystem_map.remaining_stakeholders > 1 else "" }}</div>
+      {% endif %}
+    {% else %}
+      <div class="empty-list">Aucune partie prenante critique encore renseignee.</div>
+    {% endif %}
+  </div>
+
+  <div class="ecosystem-core">
+    <span class="eco-eyebrow">Perimetre etudie</span>
+    <strong>{{ bundle.ecosystem_map.center_label }}</strong>
+    <p>{{ bundle.ecosystem_map.scope }}</p>
+    <div class="eco-core-metrics">
+      <span>{{ bundle.business_values|length }} valeurs metier</span>
+      <span>{{ bundle.feared_events|length }} evenements redoutes</span>
+      <span>{{ bundle.risk_source_objectives|length }} couples SR/OV</span>
+    </div>
+  </div>
+
+  <div class="ecosystem-column ecosystem-column-right">
+    <div class="eco-column-head">
+      <span class="tag">Pressions</span>
+      <strong>{{ bundle.ecosystem_map.threat_sources|length }} source{{ "s" if bundle.ecosystem_map.threat_sources|length > 1 else "" }}</strong>
+    </div>
+    {% if bundle.ecosystem_map.threat_sources %}
+      {% for item in bundle.ecosystem_map.threat_sources %}
+        <article class="eco-card eco-card-threat">
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.meta }}</span>
+          <p>{{ item.detail }}</p>
+        </article>
+      {% endfor %}
+      {% if bundle.ecosystem_map.remaining_threat_sources %}
+        <div class="eco-more">+ {{ bundle.ecosystem_map.remaining_threat_sources }} autre{{ "s" if bundle.ecosystem_map.remaining_threat_sources > 1 else "" }}</div>
+      {% endif %}
+    {% else %}
+      <div class="empty-list">Aucune source de risque prioritaire encore renseignee.</div>
+    {% endif %}
+  </div>
+</div>

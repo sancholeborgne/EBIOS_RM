@@ -1,0 +1,68 @@
+<table>
+  <thead>
+    <tr>
+      <th>Valeurs metier</th>
+      <th>Responsable</th>
+      <th>Priorite</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in bundle.business_values %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.owner or "-" }}</td>
+        <td>{{ item.priority or "-" }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="3">Aucune valeur metier.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Biens supports</th>
+      <th>Type</th>
+      <th>Valeur associee</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in bundle.supporting_assets %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.asset_type or "-" }}</td>
+        <td>{{ item.business_value_name or "-" }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="3">Aucun bien support.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>Evenements redoutes</th>
+      <th>Valeur impactee</th>
+      <th>Impact</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in bundle.feared_events %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.business_value_name or "-" }}</td>
+        <td>{{ item.impact_level or "-" }}</td>
+      </tr>
+    {% else %}
+      <tr>
+        <td colspan="3">Aucun evenement redoute.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
